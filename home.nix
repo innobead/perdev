@@ -154,7 +154,11 @@
       ProgramArguments = [ "/opt/homebrew/bin/ollama" "serve" ];
       RunAtLoad        = true;
       KeepAlive        = true;
-      EnvironmentVariables = { OLLAMA_HOST = "127.0.0.1:11434"; };
+      EnvironmentVariables = {
+        OLLAMA_HOST = "127.0.0.1:11434";
+        # Let browser extensions (e.g. Honewrite) call the local server.
+        OLLAMA_ORIGINS = "chrome-extension://*";
+      };
       StandardOutPath  = "/tmp/ollama.log";
       StandardErrorPath = "/tmp/ollama.err";
     };
